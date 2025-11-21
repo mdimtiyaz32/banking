@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Smart Bank — Full Verbose Demo</title>
+<link rel="stylesheet" href="style.css">
+
+
+</head>
+<body class="dark">
+  <div class="wrap">
+
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="logo">SBI</div>
+        <div>
+            <h4> Bank Created by -> Md imtiyaz</h4>
+          <h1>SMART CREDIT BANK </h1>
+          
+          <div class="sub">Deposit • Withdraw • Transfer • Credit Score • Loan • History</div>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <button class="btn ghost" id="themeToggle">Switch Theme</button>
+        <button class="btn ghost" id="resetBtn">Reset Data</button>
+      </div>
+    </header>
+
+    <!-- Main layout -->
+    <main class="main">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="profile">
+          <div class="avatar" id="avatar">A</div>
+          <div>
+            <div id="userName">Md Imtiyaz</div>
+            <div class="small" id="accountId">Account: #0001101</div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px">
+          <div class="small">Account Balance</div>
+          <div style="font-size:22px;font-weight:700" id="balanceDisplay">₹0</div>
+          <div class="muted">Available Blance in your account</div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <button class="nav-btn active" data-view="overview">Overview</button>
+          <button class="nav-btn" data-view="transact">Transaction</button>
+          <button class="nav-btn" data-view="history">History</button>
+          <button class="nav-btn" data-view="loan">Loan</button>
+          <button class="nav-btn" data-view="settings">Settings</button>
+          <button class="nav-btn" data-view="notify">Notifications</button>
+        </nav>
+
+        <div style="margin-top:16px" class="muted">Logged in as <span id="sidebarUser">Guest</span></div>
+      </aside>
+
+      <!-- Content -->
+      <section class="content">
+        <!-- LOGIN CARD (shown if not logged in) -->
+        <div id="loginCard" class="card" style="display:none">
+          <h2>Login</h2>
+          <div class="muted">Use demo credentials or any username to continue</div>
+          <div style="margin-top:12px">
+            <input id="loginUser" type="text" placeholder="Username" />
+            <input id="loginPass" type="password" placeholder="Password" />
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn" id="loginBtn">Login</button>
+              <button class="btn ghost" id="demoBtn">Demo</button>
+            </div>
+            <div class="msg muted">Demo: <b>admin</b> / <b>1234</b> (or any username)</div>
+          </div>
+        </div>
+
+        <!-- Overview Section -->
+        <div id="overview" data-section class="card section">
+          <div class="row" style="justify-content:space-between">
+            <div>
+              <div class="muted">Welcome back,</div>
+              <div id="welcomeName" style="font-size:18px;font-weight:700">Guest user</div>
+            </div>
+            <div style="text-align:right">
+              <div class="small">Credit Score</div>
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="font-weight:700;font-size:20px" id="scoreVal">300</div>
+                <div style="width:220px"><div class="meter"><i id="meterFill" style="width:0%"></i></div></div>
+              </div>
+              <div class="muted" style="font-size:12px;margin-top:8px">Range: 300 (poor) — 900 (excellent)</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:12px;margin-top:14px;flex-wrap:wrap">
+            <div class="kpi">
+              <div class="muted">Total Deposits</div>
+              <div style="font-weight:700;font-size:18px" id="totalDeposits">₹0</div>
+            </div>
+            <div class="kpi">
+              <div class="muted">Total Withdrawals</div>
+              <div style="font-weight:700;font-size:18px" id="totalWithdrawals">₹0</div>
+            </div>
+            <div class="kpi">
+              <div class="muted">Transactions</div>
+              <div style="font-weight:700;font-size:18px" id="txCount">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transact Section -->
+        <div id="transact" data-section class="card section" style="display:none">
+          <h2>Transaction</h2>
+
+          <!-- Deposit -->
+          <div style="margin-top:8px">
+            <label class="small">Deposit Amount</label>
+            <div class="row" style="align-items:center;flex-wrap:wrap">
+              <input id="depAmt" type="number" min="1" placeholder="₹ amount" style="max-width:220px" />
+              <button class="btn" id="depBtn">Deposit</button>
+            </div>
+          </div>
+
+          <!-- Withdraw -->
+          <div style="margin-top:12px">
+            <label class="small">Withdraw Amount</label>
+            <div class="row" style="align-items:center;flex-wrap:wrap">
+              <input id="withAmt" type="number" min="1" placeholder="₹ amount" style="max-width:220px" />
+              <button class="btn ghost" id="withBtn">Withdraw</button>
+            </div>
+          </div>
+
+          <!-- Transfer -->
+          <div style="margin-top:12px">
+            <label class="small">Transfer (to account#)</label>
+            <div class="row" style="align-items:center;flex-wrap:wrap">
+              <input id="toAcc" type="text" placeholder="Account #" style="max-width:160px" />
+              <input id="trAmt" type="number" min="1" placeholder="₹ amount" style="max-width:160px" />
+              <button class="btn ghost" id="trBtn">Transfer</button>
+            </div>
+          </div>
+
+          <div id="transMessage" class="msg">Use the above forms to perform operations. All data saved locally.</div>
+        </div>
+
+        <!-- History Section -->
+        <div id="history" data-section class="card section" style="display:none">
+          <h2>Transaction History</h2>
+          <div id="txBox" style="margin-top:10px">
+            <div class="muted">No transactions yet.</div>
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn" id="exportBtn">Export CSV</button>
+            <button class="btn ghost" id="clearBtn">Clear History</button>
+          </div>
+        </div>
+
+        <!-- Loan Section -->
+        <div id="loan" data-section class="card section" style="display:none">
+          <h2>Loan EMI Calculator & Eligibility (Demo)</h2>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+            <div style="min-width:220px">
+              <label class="small">Loan Amount (₹)</label>
+              <input id="loanAmt" type="number" placeholder="e.g. 100000" />
+            </div>
+            <div style="min-width:160px">
+              <label class="small">Annual Rate (%)</label>
+              <input id="loanRate" type="number" placeholder="e.g. 10" />
+            </div>
+            <div style="min-width:160px">
+              <label class="small">Tenure (months)</label>
+              <input id="loanMonths" type="number" placeholder="12" />
+            </div>
+            <div style="align-self:flex-end">
+              <button class="btn" id="loanCalc">Calculate EMI</button>
+            </div>
+          </div>
+          <div id="loanResult" class="msg" style="margin-top:10px">Enter values and click Calculate.</div>
+          <div style="margin-top:10px" class="muted">Eligibility (demo): Higher balance & good credit score improves eligibility.</div>
+        </div>
+
+        <!-- Settings Section -->
+        <div id="settings" data-section class="card section" style="display:none">
+          <h2>Settings & Profile</h2>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+            <div style="min-width:240px">
+              <label class="small">Your Name</label>
+              <input id="setName" type="text" placeholder="Enter name" />
+            </div>
+            <div style="min-width:240px">
+              <label class="small">Account ID</label>
+              <input id="setAcc" type="text" placeholder="Account # e.g. 0001" />
+            </div>
+            <div style="align-self:flex-end">
+              <button class="btn" id="saveProfile">Save Profile</button>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn ghost" id="resetDemo">Reset Demo Data</button>
+            <button class="btn ghost" id="logoutBtn">Logout</button>
+          </div>
+        </div>
+
+        <!-- Notifications Section -->
+        <div id="notify" data-section class="card section" style="display:none">
+          <h2>Notifications</h2>
+          <ul id="notifyList" style="margin-top:10px;line-height:1.6"></ul>
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <input id="notifyTxt" type="text" placeholder="Add notification (demo)" />
+            <button class="btn ghost" id="addNotify">Add</button>
+          </div>
+        </div>
+
+        <footer class="muted">Made with ❤️ — Demo banking UI (no real money); data stored locally in your browser.</footer>
+      </section>
+    </main>
+  </div>
+  
+<script src="script.js"></script>
+</body>
+</html>
